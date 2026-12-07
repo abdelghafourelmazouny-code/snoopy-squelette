@@ -186,19 +186,27 @@ int charger_niveau(const char *fichier, Niveau *n)
     return 1;
 }
 
-/* TODO (micro-etape suivante) : reinitialiser_niveau. */
+/* Recharge une carte et replace le joueur, sans toucher vies ni score. */
 int reinitialiser_niveau(int numero, Niveau *n, Joueur *j)
 {
-    (void)numero;
-    (void)n;
-    (void)j;
-    return 0;
+    char chemin[64];
+
+    if (n == NULL || j == NULL ||
+        chemin_niveau(numero, chemin, sizeof(chemin)) == 0 ||
+        charger_niveau(chemin, n) == 0) {
+        return 0;
+    }
+    n->numero = numero;
+    j->pos = n->departJoueur;
+    j->oiseauxRecuperes = 0;
+    j->invincible = 0;
+    j->direction = DIR_BAS;
+    return 1;
 }
 
-/* TODO (micro-etape suivante) : niveau_resolu. */
+/* Indique si les quatre oiseaux ont ete ramasses. */
 int niveau_resolu(const Niveau *n, const Joueur *j)
 {
-    (void)n;
-    (void)j;
-    return 0;
+    return n != NULL && j != NULL && n->oiseauxRestants == 0 &&
+           j->oiseauxRecuperes == 4;
 }
