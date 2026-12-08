@@ -1,53 +1,46 @@
-/* timer.c : Compte a rebours et pause */
+
+
 #include "timer.h"
 
-void mettre_a_jour_timer(EtatPartie *e, uint64_t maintenantMs) {
-    if (!e || e->enPause) {
+
+void mettre_a_jour_timer(EtatPartie *e, uint64_t maintenantMs)
+{
+    if (e->enPause) {
         return;
     }
 
-    if (e->dernierTickTimerMs == 0) {
-        e->dernierTickTimerMs = maintenantMs;
+  
+    if (maintenantMs < e->dernierTickTimerMs) {
         return;
     }
 
-    if (maintenantMs > e->dernierTickTimerMs) {
-        uint64_t deltaMs = maintenantMs - e->dernierTickTimerMs;
-        if (deltaMs >= 1000ULL) {
-            uint64_t secondesEcoulees = deltaMs / 1000ULL;
-            e->dernierTickTimerMs += secondesEcoulees * 1000ULL;
+    while (e->tempsRestant > 0
+           && maintenantMs - e->dernierTickTimerMs >= UINT64_C(1000)) {
+        e->tempsRestant--;
+        e->dernierTickTimerMs += UINT64_C(1000);
+    }
 
-            if ((uint64_t)e->tempsRestant <= secondesEcoulees) {
-                e->tempsRestant = 0;
-            } else {
-                e->tempsRestant -= (int)secondesEcoulees;
-            }
-        }
+    if (e->tempsRestant <= 0) {
+        e->tempsRestant = 0;
+        e->viePerdue = 1;   
     }
 }
 
-void basculer_pause(EtatPartie *e, uint64_t maintenantMs) {
-    if (!e) {
-        return;
-    }
 
+void basculer_pause(EtatPartie *e, uint64_t maintenantMs)
+{
     if (!e->enPause) {
         e->enPause = 1;
         e->instantPauseMs = maintenantMs;
     } else {
-        /* Decale les horloges de la duree passee en pause */
-        uint64_t dureePause = (maintenantMs >= e->instantPauseMs)
-                                  ? (maintenantMs - e->instantPauseMs)
-                                  : 0ULL;
-        if (e->dernierTickTimerMs > 0) {
-            e->dernierTickTimerMs += dureePause;
+        uint64_t duree = 0;
+
+        if (maintenantMs > e->instantPauseMs) {
+            duree = maintenantMs - e->instantPauseMs;
         }
-        if (e->dernierTickBalleMs > 0) {
-            e->dernierTickBalleMs += dureePause;
-        }
-        if (e->dernierTickBlocMs > 0) {
-            e->dernierTickBlocMs += dureePause;
-        }
+        e->dernierTickTimerMs += duree;
+        e->dernierTickBalleMs += duree;
+        e->dernierTickBlocMs += duree;
         e->enPause = 0;
     }
 }
