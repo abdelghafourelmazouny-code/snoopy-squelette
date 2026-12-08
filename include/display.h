@@ -1,8 +1,6 @@
 #ifndef DISPLAY_H
 #define DISPLAY_H
 
-/* Caracteres, couleurs et fonctions d'affichage du jeu. */
-
 #include "types.h"
 
 #define AFF_VIDE ' '
@@ -11,6 +9,7 @@
 #define AFF_PIEGE 'X'
 #define AFF_INVINCIBLE '+'
 #define AFF_TEMPORAIRE '%'
+#define AFF_TEMPORAIRE_INVISIBLE '.' 
 #define AFF_POUSSABLE 'O'
 #define AFF_SNOOPY '@'
 #define AFF_BALLE '*'
