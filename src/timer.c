@@ -5,6 +5,9 @@
 
 void mettre_a_jour_timer(EtatPartie *e, uint64_t maintenantMs)
 {
+    if (e == NULL) {
+        return;
+    }
     if (e->enPause) {
         return;
     }
@@ -29,6 +32,9 @@ void mettre_a_jour_timer(EtatPartie *e, uint64_t maintenantMs)
 
 void basculer_pause(EtatPartie *e, uint64_t maintenantMs)
 {
+    if (e == NULL) {
+        return;
+    }
     if (!e->enPause) {
         e->enPause = 1;
         e->instantPauseMs = maintenantMs;

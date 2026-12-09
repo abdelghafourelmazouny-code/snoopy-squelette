@@ -36,7 +36,12 @@ void deplacer_balle(Niveau *n, Balle *b)
 int detecter_collision(const EtatPartie *e)
 {
     int i;
-    int nb = e->niveau.nbBalles;
+    int nb;
+
+    if (e == NULL) {
+        return 0;
+    }
+    nb = e->niveau.nbBalles;
 
     if (nb > MAX_BALLES) {
         nb = MAX_BALLES;
