@@ -112,7 +112,7 @@ void glisser_bloc_auto(Niveau *n, Position bloc, int dx, int dy)
 /* Alterne l'etat des blocs temporaires toutes les trois secondes. */
 void mettre_a_jour_blocs(EtatPartie *e, uint64_t maintenantMs)
 {
-    if (e == NULL || e->enPause != 0 ||
+    if (e == NULL || e->enPause != 0 || maintenantMs < e->dernierTickBlocMs ||
         maintenantMs - e->dernierTickBlocMs < DELAI_BLOC_TEMPORAIRE_MS) {
         return;
     }
