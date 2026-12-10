@@ -18,7 +18,7 @@
 
 
 #define GAME_TOUCHE_PAUSE   'p'
-#define GAME_TOUCHE_CASSER  'c'
+#define GAME_TOUCHE_CASSER  ' '
 #define GAME_TOUCHE_SAUVER  's'   /* impose par le sujet */
 #define GAME_TOUCHE_QUITTER 'x'   /* abandonne la partie et retourne au menu */
 
@@ -88,8 +88,8 @@ static void afficher_aide(void)
 #if AFFICHER_AIDE_TOUCHES
     console_positionner(0, LIGNE_AIDE);
     console_couleur(COULEUR_DEFAUT);
-    printf("i/k/j/l ou fleches : deplacer | %c : casser | %c : pause | %c : sauver | %c : quitter",
-           GAME_TOUCHE_CASSER, GAME_TOUCHE_PAUSE, GAME_TOUCHE_SAUVER, GAME_TOUCHE_QUITTER);
+    printf("i/k/j/l ou fleches : deplacer | ESPACE : casser | %c : pause | %c : sauver | %c : quitter",
+           GAME_TOUCHE_PAUSE, GAME_TOUCHE_SAUVER, GAME_TOUCHE_QUITTER);
     fflush(stdout);
 #endif
 }
